@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  CouponBoard - CSIT 337 Final Project
+  index.html: the first page. Log In or Register.
+  After logging in you go to home.html (welcome splash, then the homepage).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | CouponBoard</title>
+<link rel="stylesheet" href="couponcss.css">
+
+</head>
+<body>
+  <header>
+    <h1>✂️ CouponBoard</h1>
+    <p>Post a deal. Find a deal. Save money.</p>
+  </header>
+
+ 
+
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <div class="tab-group">
+        <button type="button" id="tab-login" class="tab-btn active" onclick="switchTab('login')">Log In</button>
+        <button type="button" id="tab-register" class="tab-btn" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <h2 id="auth-title">Welcome Back!</h2>
+      <p class="auth-subtitle" id="auth-subtitle">Sign in to pin deals and save coupons to your wallet.</p>
+
+      <div class="form-group">
+        <label for="auth-username">Username</label>
+        <input type="text" id="auth-username" placeholder="e.g. dealhunter24">
+      </div>
+
+      <div class="form-group" id="email-group" style="display: none;">
+        <label for="auth-email">Email Address</label>
+        <input type="email" id="auth-email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="auth-password">Password</label>
+        <input type="password" id="auth-password" placeholder="Enter your password">
+      </div>
+
+      <button type="button" id="auth-submit-btn" class="submit-btn" onclick="handleAuth()">Log In</button>
+      <p id="form-message"></p>
+
+      
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    // If someone is already logged in, skip straight to the homepage
+    if (localStorage.getItem("cb_currentUser")) {
+      window.location.href = "home.html";
+    }
+
+    // Updates the green tab highlight and subtitle when switching between Log In & Register
+    function switchTab(mode) {
+      toggleAuthMode(mode); // Calls your existing function in auth.js
+
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-register").classList.toggle("active", mode === "register");
+
+      document.getElementById("auth-title").textContent =
+        mode === "login" ? "Welcome Back!" : "Join CouponBoard";
+      document.getElementById("auth-subtitle").textContent =
+        mode === "login"
+          ? "Sign in to pin deals and save coupons to your wallet."
+          : "Create a free account to post and bookmark deals.";
+    }
+  </script>
+</body>
+</html>

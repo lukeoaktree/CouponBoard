@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  CouponBoard - CSIT 337 Final Project
+  home.html: the homepage. Shows the welcome splash once per login, links to every page, and a preview of live deals and the newest coupons.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | CouponBoard</title>
+  <link rel="stylesheet" href="couponcss.css">
+</head>
+
+<body>
+  <!-- Green splash screen: shown once after each login (sessionStorage) -->
+  <div id="splash-screen">
+    <h1>✂️ CouponBoard</h1>
+    <p>Your community corkboard for live web discounts and student-shared promo codes.</p>
+    <button type="button" onclick="dismissSplash()">Enter the Board →</button>
+  </div>
+  <script>
+    if (sessionStorage.getItem("splashSeen")) {
+      document.getElementById("splash-screen").style.display = "none";
+    }
+    function dismissSplash() {
+      sessionStorage.setItem("splashSeen", "true");
+      document.getElementById("splash-screen").style.display = "none";
+    }
+  </script>
+
+  <header>
+    <h1>✂️ CouponBoard</h1>
+    <p>Post a deal. Find a deal. Save money.</p>
+  </header>
+
+  <!-- Same menu on every page. script.js highlights the page you're on. -->
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="deals.html">Latest Deals</a>
+    <a href="coupons.html">Browse Coupons</a>
+    <a href="post.html">Post a Coupon</a>
+    <a href="wallet.html">My Wallet</a>
+    <a href="#" id="nav-auth">Logout</a>
+  </nav>
+
+  <section class="welcome">
+    <h2>Welcome, <span id="welcome-name"></span>!</h2>
+    <p>Found a good deal? Pin it to the board so everyone can use it. Looking for one? Pick where to go.</p>
+  </section>
+
+  <!-- Shortcut cards to each page -->
+  <section class="quick-links">
+    <a class="quick-link" href="deals.html"><span>🔥</span><h3>Latest Deals</h3><p>Real live game deals from Steam, GOG, Epic and more.</p></a>
+    <a class="quick-link" href="coupons.html"><span>📌</span><h3>Browse Coupons</h3><p>Search coupons other students pinned.</p></a>
+    <a class="quick-link" href="post.html"><span>✏️</span><h3>Post a Coupon</h3><p>Share a code you found.</p></a>
+    <a class="quick-link" href="wallet.html"><span>⭐</span><h3>My Wallet</h3><p>Deals and coupons you saved.</p></a>
+  </section>
+
+  <!-- Preview: top 4 live deals -->
+  <section class="corkboard-frame">
+    <div class="board-plaque">
+      <h2>🔥 Today's Top Deals</h2>
+      <p>The best-rated deals right now. <a href="deals.html">See all deals →</a></p>
+    </div>
+    <div class="cards" id="apiDeals" data-limit="4"></div>
+  </section>
+
+  <!-- Preview: 3 newest community coupons -->
+  <section class="corkboard-frame">
+    <div class="board-plaque">
+      <h2>📌 Newest Coupons</h2>
+      <p>Just pinned by students. <a href="coupons.html">Browse all coupons →</a></p>
+    </div>
+    <div class="cards" id="coupon-list" data-limit="3"></div>
+  </section>
+
+  <footer>
+    <p>CouponBoard · CSIT 337 · Live deals from <a href="https://www.cheapshark.com" target="_blank" rel="noopener noreferrer">CheapShark</a></p>
+  </footer>
+
+  <!-- auth.js first (requireLogin), then the shared page code -->
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

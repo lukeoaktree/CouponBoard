@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  CouponBoard - CSIT 337 Final Project
+  post.html: form to pin a new coupon to the community board.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Coupon | CouponBoard</title>
+  <link rel="stylesheet" href="couponcss.css">
+</head>
+
+<body>
+  <header>
+    <h1>✂️ CouponBoard</h1>
+    <p>Post a deal. Find a deal. Save money.</p>
+  </header>
+
+  <!-- Same menu on every page. script.js highlights the page you're on. -->
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="deals.html">Latest Deals</a>
+    <a href="coupons.html">Browse Coupons</a>
+    <a href="post.html">Post a Coupon</a>
+    <a href="wallet.html">My Wallet</a>
+    <a href="#" id="nav-auth">Logout</a>
+  </nav>
+
+  <section class="post-panel">
+    <h2>📌 Pin a Coupon</h2>
+
+    <label for="store">Store name</label>
+    <input type="text" id="store" placeholder="e.g. Pizza Palace">
+
+    <label for="discount">Discount</label>
+    <input type="text" id="discount" placeholder="e.g. 20% off">
+
+    <label for="deal">What is the deal for?</label>
+    <input type="text" id="deal" placeholder="e.g. Any large pizza">
+
+    <label for="expires">Expiration date</label>
+    <input type="date" id="expires">
+
+    <label for="code">Coupon code (optional)</label>
+    <input type="text" id="code" placeholder="e.g. PIZZA20">
+
+    <button type="button" id="post-btn">Pin to Board</button>
+
+    <p id="form-message"></p>
+  </section>
+
+  <footer>
+    <p>CouponBoard · CSIT 337 · Live deals from <a href="https://www.cheapshark.com" target="_blank" rel="noopener noreferrer">CheapShark</a></p>
+  </footer>
+
+  <!-- auth.js first (requireLogin), then the shared page code -->
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
